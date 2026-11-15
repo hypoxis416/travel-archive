@@ -1,0 +1,911 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>규슈, 나흘 밤 — 가족과 달리는 여름 규슈</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+KR:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --midnight:#F2F6F9;   /* 페이지 배경 (밝은 하늘빛) */
+  --deep:#FFFFFF;       /* 카드 표면 */
+  --slate:#DCE8F0;
+  --ice:#3E6B8C;        /* 보조 텍스트 (청회색) */
+  --frost:#2D4254;      /* 본문 텍스트 */
+  --snow:#122536;       /* 제목 텍스트 */
+  --lamp:#C97E1E;       /* 앰버 포인트 (라이트용 진한 톤) */
+  --pine:#33564A;
+  --line:rgba(62,107,140,.25);
+  --maxw:1080px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--midnight);
+  color:var(--frost);
+  font-family:"IBM Plex Sans KR",system-ui,sans-serif;
+  font-weight:300;
+  line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+.mono{font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums}
+.serif{font-family:"Gowun Batang",serif}
+
+/* ---------- hero ---------- */
+.hero{position:relative;padding:96px 0 64px;overflow:hidden}
+.hero::after{
+  content:"";position:absolute;left:50%;bottom:0;width:140vw;height:200px;
+  transform:translateX(-50%);
+  background:radial-gradient(60% 100% at 50% 100%,rgba(201,126,30,.1),transparent 70%);
+  pointer-events:none;
+}
+.eyebrow{
+  font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.32em;
+  text-transform:uppercase;color:var(--ice);opacity:.8;margin-bottom:28px;
+}
+.hero h1{
+  font-family:"Gowun Batang",serif;font-weight:700;
+  font-size:clamp(42px,7.8vw,92px);line-height:1.06;color:var(--snow);
+  letter-spacing:-.01em;
+}
+.hero h1 em{font-style:normal;display:block;color:var(--ice)}
+.hero .sub{margin-top:24px;max-width:46ch;color:var(--frost);opacity:.75;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:36px}
+.chip{
+  border:1px solid var(--line);border-radius:999px;padding:9px 16px;
+  font-size:13px;color:var(--frost);background:rgba(255,255,255,.7);backdrop-filter:blur(4px);
+}
+.chip b{font-family:"IBM Plex Mono",monospace;font-weight:600;color:var(--lamp);margin-right:8px}
+.flightbar{
+  margin-top:44px;display:grid;gap:1px;background:var(--line);
+  border:1px solid var(--line);border-radius:14px;overflow:hidden;
+  grid-template-columns:1fr 1fr;
+}
+.flightbar div{background:var(--deep);padding:20px 22px}
+.flightbar span{display:block;font-size:11px;letter-spacing:.24em;color:var(--ice);opacity:.75;margin-bottom:8px;font-family:"IBM Plex Mono",monospace}
+.flightbar strong{font-family:"IBM Plex Mono",monospace;font-size:22px;font-weight:600;color:var(--snow)}
+.flightbar p{font-size:13px;opacity:.7;margin-top:4px}
+
+/* ---------- section frame ---------- */
+section.band{padding:80px 0;border-top:1px solid var(--line)}
+.band-head{display:flex;align-items:baseline;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:36px}
+.band-head h2{font-family:"Gowun Batang",serif;font-weight:700;font-size:clamp(26px,3.4vw,38px);color:var(--snow)}
+.band-head p{font-size:13px;color:var(--ice);opacity:.75;max-width:38ch}
+
+/* ---------- map ---------- */
+.mapbox{
+  border:1px solid var(--line);border-radius:18px;background:
+    radial-gradient(120% 90% at 30% 10%,rgba(255,255,255,.9),rgba(220,232,240,.7));
+  padding:12px;overflow:hidden;
+}
+.mapbox svg{width:100%;height:auto;display:block}
+.coast{fill:rgba(62,107,140,.07);stroke:var(--ice);stroke-width:1.6;stroke-opacity:.5}
+.route{fill:none;stroke:var(--ice);stroke-opacity:.45;stroke-width:2;stroke-linecap:round;
+  stroke-dasharray:6 7;transition:stroke .35s,stroke-opacity .35s,stroke-width .35s}
+.route.air{stroke-dasharray:2 9}
+.route.on{stroke:var(--lamp);stroke-opacity:1;stroke-width:3.4}
+.node circle{fill:var(--midnight);stroke:var(--ice);stroke-width:2;transition:all .35s}
+.node.on circle{stroke:var(--lamp);fill:var(--lamp)}
+.node text{font-family:"IBM Plex Sans KR",sans-serif;font-size:13px;fill:var(--frost);font-weight:400}
+.node.on text{fill:var(--snow);font-weight:600}
+.node .num{font-family:"IBM Plex Mono",monospace;font-size:10.5px;fill:var(--ice);letter-spacing:.1em}
+.hub circle{fill:var(--snow);stroke:var(--snow)}
+.hub text{fill:var(--snow);font-weight:600;font-size:16px}
+.ghost text{fill:var(--ice);opacity:.32;font-size:12px}
+.ghost circle{fill:none;stroke:var(--ice);stroke-opacity:.28;stroke-dasharray:2 3}
+.maplegend{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.maplegend button{
+  font:inherit;font-size:12.5px;cursor:pointer;color:var(--frost);
+  background:transparent;border:1px solid var(--line);border-radius:999px;padding:7px 14px;
+  transition:.25s;
+}
+.maplegend button:hover,.maplegend button[aria-pressed="true"]{border-color:var(--lamp);color:var(--lamp)}
+.maplegend button:focus-visible{outline:2px solid var(--lamp);outline-offset:2px}
+.maplegend b{font-family:"IBM Plex Mono",monospace;margin-right:7px;opacity:.7}
+
+/* ---------- days ---------- */
+.day{
+  border-top:1px solid var(--line);padding:34px 0;
+  display:grid;grid-template-columns:200px 1fr;gap:34px;
+  transition:background .3s;cursor:pointer;
+}
+.day:last-child{border-bottom:1px solid var(--line)}
+.day.on{background:linear-gradient(90deg,rgba(201,126,30,.09),transparent 60%)}
+.day-key .n{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--lamp);letter-spacing:.2em}
+.day-key h3{font-family:"Gowun Batang",serif;font-size:25px;color:var(--snow);margin:6px 0 8px;font-weight:700;line-height:1.25}
+.day-key .date{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--ice);opacity:.8}
+.day-key .tag{display:inline-block;margin-top:12px;font-size:11px;letter-spacing:.14em;border:1px solid var(--line);border-radius:4px;padding:3px 8px;color:var(--ice)}
+.tt{display:grid;gap:0}
+.tt-row{display:grid;grid-template-columns:76px 1fr;gap:18px;padding:11px 0;border-bottom:1px dashed rgba(62,107,140,.22)}
+.tt-row:last-child{border-bottom:0}
+.tt-row time{font-family:"IBM Plex Mono",monospace;font-size:14px;font-weight:600;color:var(--ice);padding-top:2px}
+.tt-row .what{font-size:15.5px;color:var(--snow);font-weight:400}
+.tt-row .note{font-size:13px;color:var(--frost);opacity:.6;margin-top:2px}
+.tt-row.key .what{color:var(--lamp);font-weight:600}
+.tt-row.warn .what{color:#A06A08}
+
+/* ---------- scene ---------- */
+.scene{border-radius:18px;overflow:hidden;border:1px solid var(--line);line-height:0}
+.scene svg{width:100%;height:auto;display:block}
+.scene-cap{font-size:12.5px;color:var(--ice);opacity:.7;margin-top:12px;line-height:1.6}
+
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:40px}
+.tip{border:1px solid var(--line);border-radius:14px;padding:22px;background:rgba(255,255,255,.65)}
+.tip h4{font-family:"Gowun Batang",serif;font-size:19px;color:var(--snow);margin-bottom:8px;font-weight:700}
+.tip p{font-size:13.5px;opacity:.75}
+.tip .k{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.2em;color:var(--lamp);display:block;margin-bottom:10px}
+
+/* ---------- budget ---------- */
+.budget-hero{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1px;
+  background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;
+  margin-bottom:36px;
+}
+.budget-hero div{background:var(--deep);padding:22px}
+.budget-hero span{display:block;font-size:11px;letter-spacing:.22em;color:var(--ice);opacity:.75;margin-bottom:8px;font-family:"IBM Plex Mono",monospace}
+.budget-hero strong{font-family:"IBM Plex Mono",monospace;font-size:24px;font-weight:600;color:var(--snow);font-variant-numeric:tabular-nums}
+.budget-hero .total strong{color:var(--lamp)}
+.budget-hero p{font-size:12px;opacity:.6;margin-top:4px}
+.bars{display:grid;gap:10px;margin-top:8px}
+.bar-row{display:grid;grid-template-columns:110px 1fr 150px;gap:14px;align-items:center}
+.bar-row .lbl{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--ice)}
+.bar-row .val{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--frost);opacity:.85;text-align:right;font-variant-numeric:tabular-nums}
+.bar-track{height:14px;border-radius:7px;background:rgba(62,107,140,.12);overflow:hidden}
+.bar-fill{height:100%;border-radius:7px;background:linear-gradient(90deg,rgba(201,126,30,.55),var(--lamp))}
+.budget-cols{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:44px}
+.budget-col h3{font-family:"Gowun Batang",serif;font-size:19px;color:var(--snow);font-weight:700;margin-bottom:16px}
+.pay-row{display:grid;grid-template-columns:1fr auto auto;gap:14px;padding:10px 0;border-bottom:1px dashed rgba(62,107,140,.22);font-size:13.5px}
+.pay-row:last-child{border-bottom:0}
+.pay-row .yen,.pay-row .won{font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums;opacity:.85}
+.pay-row.sum{color:var(--lamp);font-weight:600}
+.pay-row.sum .yen,.pay-row.sum .won{opacity:1}
+@media(max-width:820px){
+  .budget-cols{grid-template-columns:1fr}
+  .bar-row{grid-template-columns:88px 1fr 120px}
+}
+
+footer{padding:56px 0 80px;border-top:1px solid var(--line);text-align:center}
+footer p{font-size:12.5px;color:var(--ice);opacity:.6}
+footer .mark{font-family:"Gowun Batang",serif;font-size:22px;color:var(--snow);margin-bottom:10px}
+
+@media(max-width:820px){
+  .day{grid-template-columns:1fr;gap:18px}
+  .flightbar{grid-template-columns:1fr}
+  .hero{padding:64px 0 48px}
+  section.band{padding:60px 0}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Kyushu · Summer · 4 nights 5 days · Family Road Trip</p>
+    <h1 class="serif">규슈, 나흘 밤<em>가족이 달린 여름 규슈</em></h1>
+    <p class="sub">지옥에서 시작해 사파리를 지나 빛의 공원에서 끝나는 나흘. 렌터카 한 대로 오이타에서 사가까지, 초등학생 둘과 함께 규슈를 가로질렀습니다.</p>
+    <div class="chips">
+      <span class="chip"><b>4박 5일</b>2026. 6. 19(금) – 6. 23(화)</span>
+      <span class="chip"><b>거점</b>벳부 료칸 · HTB 니코 · 텐진 컴포트인</span>
+      <span class="chip"><b>이동</b>오릭스 렌터카 · KEP North Kyushu 5일권</span>
+      <span class="chip"><b>인원</b>성인 2 · 초등학생 2 (8세·10세)</span>
+    </div>
+    <div class="flightbar">
+      <div>
+        <span>ARRIVAL — 6 / 19 (금) · 진에어 LJ271</span>
+        <strong>17:00 → 18:30</strong>
+        <p>인천 T2 출발 → 후쿠오카 FUK 도착 → 오릭스 렌터카 픽업 → 벳부 직행 · 체크인 마감 21:00</p>
+      </div>
+      <div>
+        <span>DEPARTURE — 6 / 23 (화) · 진에어 LJ204</span>
+        <strong>14:55 → 16:30</strong>
+        <p>후쿠오카공항 12:40 도착 → 탑승 수속 · 출국심사 → 인천 T2 16:30 도착</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="map">
+  <div class="wrap">
+    <div class="band-head">
+      <h2>규슈를 가로지르는 동선</h2>
+      <p>후쿠오카에서 시작해 동쪽 벳부·유후인, 중심 히타, 서쪽 하우스텐보스를 거쳐 하카타로 돌아오는 한 바퀴.</p>
+    </div>
+
+    <div class="mapbox">
+      <svg viewBox="0 0 800 520" role="img" aria-label="규슈 동선 개념도">
+        <defs>
+          <filter id="glow"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+
+        <!-- 규슈 개념 실루엣 -->
+        <path class="coast" d="M132,48 L288,26 L404,55 L500,98 L594,155 L636,248
+          L590,356 L512,446 L385,488 L254,480 L148,424 L68,340
+          L56,248 L74,178 L92,132 Z"/>
+
+        <!-- routes -->
+        <path id="r1" class="route air" d="M185,118 Q155,72 128,30"/>
+        <path id="r2" class="route" d="M185,118 Q370,148 558,188"/>
+        <path id="r3" class="route" d="M558,188 Q515,156 475,148 Q516,168 558,188"/>
+        <path id="r4" class="route" d="M558,188 Q450,210 345,226 Q225,222 108,220"/>
+        <path id="r5" class="route" d="M108,220 Q148,165 185,118"/>
+        <path id="r6" class="route air" d="M185,118 Q154,72 128,30"/>
+
+        <!-- ghost 노드 -->
+        <g class="ghost">
+          <circle cx="74" cy="338" r="4"/><text x="86" y="343">나가사키 · 다음에</text>
+          <circle cx="295" cy="385" r="4"/><text x="307" y="390">구마모토 · 다음에</text>
+          <circle cx="355" cy="488" r="4"/><text x="305" y="508">가고시마 · 다음에</text>
+        </g>
+
+        <!-- 노드: 후쿠오카 hub -->
+        <g class="node hub" data-day="0">
+          <circle cx="185" cy="118" r="8" filter="url(#glow)"/>
+          <text x="200" y="112">후쿠오카</text>
+          <text class="num" x="200" y="128" style="fill:#3E6B8C">FUK · 출/도착 거점</text>
+        </g>
+
+        <!-- DAY 1: 공항 -->
+        <g class="node" data-day="1">
+          <circle cx="185" cy="118" r="5"/>
+          <text x="175" y="96">FUK 공항</text>
+          <text class="num" x="163" y="82">DAY 1 · 도착</text>
+        </g>
+
+        <!-- DAY 2: 벳부·유후인 -->
+        <g class="node" data-day="2">
+          <circle cx="558" cy="188" r="5.5"/>
+          <circle cx="475" cy="148" r="4"/>
+          <text x="570" y="183">벳부</text>
+          <text class="num" x="570" y="200">사파리·칸나와</text>
+          <text x="456" y="132">유후인</text>
+          <text class="num" x="456" y="120">긴린코·플로랄빌리지</text>
+        </g>
+
+        <!-- DAY 3: 히타·하우스텐보스 -->
+        <g class="node" data-day="3">
+          <circle cx="345" cy="226" r="5"/>
+          <circle cx="108" cy="220" r="5.5"/>
+          <text x="355" y="222">히타</text>
+          <text class="num" x="350" y="240">사포로 공장</text>
+          <text x="52" y="205">하우스텐보스</text>
+          <text class="num" x="62" y="222">HTB · 니코호텔</text>
+        </g>
+
+        <!-- DAY 4: 하카타·텐진 -->
+        <g class="node" data-day="4">
+          <circle cx="200" cy="132" r="4.5"/>
+          <text x="214" y="136">하카타·텐진</text>
+          <text class="num" x="214" y="152">건담·포켓몬·캐널시티</text>
+        </g>
+
+        <!-- DAY 5: 귀국 -->
+        <g class="node" data-day="5">
+          <circle cx="185" cy="118" r="4"/>
+          <text x="196" y="96">공항 출국</text>
+          <text class="num" x="194" y="82">DAY 5 · LJ204</text>
+        </g>
+      </svg>
+    </div>
+    <p class="scene-cap" style="margin-top:14px">규슈 개념도입니다 (실제 축척 아님). 범례를 클릭하거나 날짜 카드에 커서를 올리면 그 날의 동선이 켜집니다. 실제 경로는 각 카드의 "지도에서 열기 ↗" 링크를 확인하세요.</p>
+
+    <div class="maplegend" id="legend">
+      <button data-day="0" aria-pressed="true"><b>ALL</b>전체 동선</button>
+      <button data-day="1"><b>01</b>입국 · 벳부 직행</button>
+      <button data-day="2"><b>02</b>유후인 · 사파리파크</button>
+      <button data-day="3"><b>03</b>지옥온천 · 히타 · HTB</button>
+      <button data-day="4"><b>04</b>하카타 · 텐진 쇼핑</button>
+      <button data-day="5"><b>05</b>다코메다 · 귀국</button>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="timetable">
+  <div class="wrap">
+    <div class="band-head">
+      <h2>날짜별 타임테이블</h2>
+      <p>렌터카 일정이라 체크인 마감·예약 시각에 특히 주의가 필요합니다.</p>
+    </div>
+
+    <!-- DAY 1 -->
+    <article class="day" data-day="1">
+      <div class="day-key">
+        <p class="n">DAY 01</p>
+        <h3 class="serif">밤 온천,<br>첫 료칸</h3>
+        <p class="date">6 / 19 (금)</p>
+        <span class="tag">후쿠오카 → 벳부</span>
+        <p style="margin-top:10px"><a href="https://www.google.com/maps/search/?api=1&query=노가미혼칸+벳부" target="_blank" rel="noopener" style="color:var(--ice);font-size:12px;text-decoration:underline">지도에서 열기 ↗</a></p>
+      </div>
+      <div class="tt">
+        <div class="tt-row key"><time>17:00</time><div><p class="what">인천 T2 출발 · 진에어 LJ271</p><p class="note">인천 출국 수속 최소 2시간 전 / 위탁수하물 사전 확인</p></div></div>
+        <div class="tt-row key"><time>18:30</time><div><p class="what">후쿠오카공항 FUK 도착 · 입국심사</p><p class="note">입국카드 기내에서 미리 작성 · 입국심사 30~40분 예상 · 수하물 수령</p></div></div>
+        <div class="tt-row"><time>19:30</time><div><p class="what">오릭스 렌터카 공항 터미널 동점 픽업</p><p class="note">TEL 092-692-4010 · KEP 패스·ETC 단말기 수령 확인 · 쿠폰 7,400엔+포인트 1,000P 반드시 고지</p></div></div>
+        <div class="tt-row warn"><time>20:00</time><div><p class="what">⚠️ 즉시 벳부로 출발 — 체크인 마감 21:00 엄수</p><p class="note">후쿠오카 → 벳부 고속도로 약 1시간 30분 · KEP 패스 ETC 게이트 사용 · 지체 없이 출발</p></div></div>
+        <div class="tt-row key"><time>21:00前</time><div><p class="what">노가미혼칸 료칸 체크인 (벳부)</p><p class="note">마감 21:00 · 체크인 후 개인 온천탕 or 대욕장 이용 · 저녁은 료칸 내식</p></div></div>
+      </div>
+    </article>
+
+    <!-- DAY 2 -->
+    <article class="day" data-day="2">
+      <div class="day-key">
+        <p class="n">DAY 02</p>
+        <h3 class="serif">호수 안개,<br>사파리 눈빛</h3>
+        <p class="date">6 / 20 (토)</p>
+        <span class="tag">유후인 · 벳부 사파리파크 · 칸나와</span>
+        <p style="margin-top:10px"><a href="https://www.google.com/maps/search/?api=1&query=유후인+긴린코+호수" target="_blank" rel="noopener" style="color:var(--ice);font-size:12px;text-decoration:underline">지도에서 열기 ↗</a></p>
+      </div>
+      <div class="tt">
+        <div class="tt-row"><time>08:00</time><div><p class="what">노가미혼칸 료칸 조식</p><p class="note">일본식 료칸 조식 · 아침 대욕장 이용 가능 (조식 전)</p></div></div>
+        <div class="tt-row key"><time>09:00</time><div><p class="what">유후인 · 긴린코 호수</p><p class="note">벳부 → 유후인 약 30분 · 새벽 안개 피어오르는 호수 산책 · 유노쓰보거리 기념품</p></div></div>
+        <div class="tt-row"><time>11:00</time><div><p class="what">플로랄 빌리지 · 현지 점심</p><p class="note">영국풍 마을 산책 · 크림 소다 or 자이언트 소프트크림 · 현지 점심</p></div></div>
+        <div class="tt-row"><time>13:30</time><div><p class="what">유후인 → 벳부 사파리파크 이동 (약 30분)</p><p class="note">⚠️ 홈페이지에서 당일 입장 마감 시각 사전 확인 필수</p></div></div>
+        <div class="tt-row key"><time>14:00</time><div><p class="what">벳부 사파리파크 — 차량 관람 + 먹이 주기</p><p class="note">당근·건초 먹이 판매 별도 · 기린·사자·곰 창문 바로 옆 관람 · 아이들 최고 포인트</p></div></div>
+        <div class="tt-row"><time>17:00</time><div><p class="what">벳부 칸나와 지구 — 지옥온천 야간 산책</p><p class="note">공동욕장 입욕 체험 · 지옥찜 간식 · 저녁은 칸나와 지구 내 식당</p></div></div>
+      </div>
+    </article>
+
+    <!-- DAY 3 -->
+    <article class="day" data-day="3">
+      <div class="day-key">
+        <p class="n">DAY 03</p>
+        <h3 class="serif">지옥 순례,<br>빛의 왕국</h3>
+        <p class="date">6 / 21 (일)</p>
+        <span class="tag">지옥온천 · 히타 · 하우스텐보스</span>
+        <p style="margin-top:10px"><a href="https://www.google.com/maps/search/?api=1&query=벳부+지옥온천+우미지고쿠" target="_blank" rel="noopener" style="color:var(--ice);font-size:12px;text-decoration:underline">지도에서 열기 ↗</a></p>
+      </div>
+      <div class="tt">
+        <div class="tt-row"><time>07:00</time><div><p class="what">노가미혼칸 료칸 조식</p></div></div>
+        <div class="tt-row key"><time>09:00</time><div><p class="what">벳부 칸나와 지옥온천 순례</p><p class="note">우미지고쿠(코발트블루) · 치노이케지고쿠(혈지붉은) · 타츠마키지고쿠(간헐천) · 공통 입장권 추천</p></div></div>
+        <div class="tt-row warn"><time>10:30</time><div><p class="what">⚠️ 체크아웃 → 히타 출발 (사포로 공장 역산)</p><p class="note">짐 적재 후 출발 · 벳부 → 히타 약 40분 · 10:55 수속 완료 역산하면 늦어도 10:30 출발 필수</p></div></div>
+        <div class="tt-row key"><time>11:10~11:50</time><div><p class="what">🍺 사포로 맥주 九州日田工場 견학 투어</p><p class="note">예약 완료 · 15분 전(10:55) 수속 완료 필수 · 4명 1,000엔 · サッポロシアターB 공장 견학</p></div></div>
+        <div class="tt-row"><time>12:00</time><div><p class="what">히타 → 하우스텐보스 이동 (약 1시간 30분)</p><p class="note">途中 사세보 버거 or 하우스텐보스 입구 레스토랑 점심</p></div></div>
+        <div class="tt-row key"><time>15:00</time><div><p class="what">하우스텐보스 — 애프터3 패스포트 입장</p><p class="note">어트랙션 · 빛의 왕국 예고 · 야경 감상 · 가족 4명 인증샷 필수</p></div></div>
+        <div class="tt-row key"><time>20:00</time><div><p class="what">호텔 니코 휴이스 텐보쉬 체크인</p><p class="note">공원 내 도보 이동 · 뷔페 조식 포함</p></div></div>
+      </div>
+    </article>
+
+    <!-- DAY 4 -->
+    <article class="day" data-day="4">
+      <div class="day-key">
+        <p class="n">DAY 04</p>
+        <h3 class="serif">건담과<br>라멘 분수쇼</h3>
+        <p class="date">6 / 22 (월)</p>
+        <span class="tag">하카타 · 텐진 · 라라포트 · 캐널시티</span>
+        <p style="margin-top:10px"><a href="https://www.google.com/maps/search/?api=1&query=포켓몬센터+후쿠오카+하카타마루이" target="_blank" rel="noopener" style="color:var(--ice);font-size:12px;text-decoration:underline">지도에서 열기 ↗</a></p>
+      </div>
+      <div class="tt">
+        <div class="tt-row"><time>07:00</time><div><p class="what">호텔 니코 뷔페 조식</p></div></div>
+        <div class="tt-row warn"><time>09:30</time><div><p class="what">⚠️ 체크아웃 · 오릭스 렌터카 하카타역 치쿠시구치점 반납</p><p class="note">TEL 092-431-8694 · 지연 시 사전 연락 필수 · 반납 후 지하철로 전환</p></div></div>
+        <div class="tt-row key"><time>11:00</time><div><p class="what">포켓몬센터 후쿠오카 (하카타 마루이 2층)</p><p class="note">한정판 굿즈 · 인형 · 아이들 환호 코스</p></div></div>
+        <div class="tt-row"><time>11:50</time><div><p class="what">지하철 하카타 → 텐진 (약 6분)</p></div></div>
+        <div class="tt-row"><time>12:15</time><div><p class="what">스시로 텐진점 · 점심</p><p class="note">앱 원격 줄서기 사전 예약 강력 권장 · 대기 없이 즉시 입장 가능</p></div></div>
+        <div class="tt-row key"><time>13:15</time><div><p class="what">텐진 파르코 — 닌텐도 후쿠오카 (7F) · 캐릭터파크 (8F)</p><p class="note">마리오·젤다·피크민 / 짱구·원피스·스누피 · 타워레코드 (6F) · 가챠폰</p></div></div>
+        <div class="tt-row"><time>15:30</time><div><p class="what">서철 버스 44번 → 라라포트 후쿠오카 (약 35분)</p></div></div>
+        <div class="tt-row key"><time>16:00</time><div><p class="what">라라포트 후쿠오카 — 실물 크기 뉴건담 (24m)</p><p class="note">야외 광장 가족 인증샷 · 건담베이스 (4F) 한정 프라모델·피규어</p></div></div>
+        <div class="tt-row"><time>17:00</time><div><p class="what">라라포트 — 유니클로 (2F) · ABC마트 그랜드 스테이지 (3F)</p></div></div>
+        <div class="tt-row"><time>18:30</time><div><p class="what">버스 → 캐널시티 하카타 (약 20분)</p></div></div>
+        <div class="tt-row key"><time>19:00</time><div><p class="what">캐널시티 — 점프숍 · 반다이남코 크로스 스토어</p><p class="note">귀멸·주술·원피스 굿즈 · 가챠폰 존 집결</p></div></div>
+        <div class="tt-row"><time>19:45</time><div><p class="what">캐널시티 B1F 라멘 스타디움 · 저녁</p></div></div>
+        <div class="tt-row key"><time>21:00</time><div><p class="what">캐널시티 중앙광장 음악 분수쇼 (프로젝션 맵핑)</p></div></div>
+        <div class="tt-row"><time>22:00</time><div><p class="what">컴포트 인 후쿠오카 텐진 체크인</p><p class="note">예약 완료</p></div></div>
+      </div>
+    </article>
+
+    <!-- DAY 5 -->
+    <article class="day" data-day="5">
+      <div class="day-key">
+        <p class="n">DAY 05</p>
+        <h3 class="serif">크루아상,<br>그리고 귀국</h3>
+        <p class="date">6 / 23 (화)</p>
+        <span class="tag">하카타역 → 후쿠오카공항 → 인천</span>
+        <p style="margin-top:10px"><a href="https://www.google.com/maps/search/?api=1&query=DACOMECCA+하카타역+치쿠시구치" target="_blank" rel="noopener" style="color:var(--ice);font-size:12px;text-decoration:underline">지도에서 열기 ↗</a></p>
+      </div>
+      <div class="tt">
+        <div class="tt-row"><time>08:00</time><div><p class="what">기상 · 짐 준비 (캐리어 숙소 맡기기)</p></div></div>
+        <div class="tt-row"><time>08:15</time><div><p class="what">지하철 텐진 → 하카타 (약 3분)</p></div></div>
+        <div class="tt-row key"><time>08:20</time><div><p class="what">🍞 다코메다 (DACOMECCA) 조식</p><p class="note">하카타역 치쿠시구치 도보 3분 · 8시 오픈 · 숯불 소시지빵 · 크림빵</p></div></div>
+        <div class="tt-row key"><time>10:00</time><div><p class="what">아뮤플라자 옥상 — 츠바메노모리 광장</p><p class="note">10시 오픈 · 옥상 정원 산책 · 미니 기차 · 소원 신사</p></div></div>
+        <div class="tt-row key"><time>11:00</time><div><p class="what">🥐 일 포르노 델 미뇽 (하카타역 1층)</p><p class="note">미뇽 크루아상 포장 — 기내·공항 간식용 · 품절 전 미리 구매</p></div></div>
+        <div class="tt-row"><time>11:30</time><div><p class="what">지하철 나카스카와바타 → 숙소 캐리어 픽업</p></div></div>
+        <div class="tt-row"><time>12:00</time><div><p class="what">컴포트 인 후쿠오카 텐진 체크아웃</p></div></div>
+        <div class="tt-row warn"><time>12:20</time><div><p class="what">⚠️ 지하철 → 후쿠오카 국제공항 (약 10분)</p><p class="note">국제선 터미널 이동 · 탑승 수속·출국심사 여유 확보 필수</p></div></div>
+        <div class="tt-row"><time>12:40</time><div><p class="what">후쿠오카 국제공항 도착 · 체크인 카운터</p></div></div>
+        <div class="tt-row key"><time>14:55</time><div><p class="what">후쿠오카공항 출발 · 진에어 LJ204</p><p class="note">인천 T2 16:30 도착</p></div></div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- 씬 일러스트: 규슈의 여름 밤 triptych -->
+<section class="band" id="kyushu-night">
+  <div class="wrap">
+    <div class="band-head">
+      <h2>규슈의 여름 밤</h2>
+      <p>코발트 지옥, 풀밭 기린, 그리고 항구에 비친 네덜란드풍 야경.</p>
+    </div>
+
+    <div class="scene">
+      <svg viewBox="0 0 1200 440" role="img" aria-label="규슈 여름 밤 triptych 일러스트레이션" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <!-- 하늘 그라데이션 -->
+          <linearGradient id="sk1" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#060D1C"/>
+            <stop offset="60%" stop-color="#0C1E38"/>
+            <stop offset="100%" stop-color="#122840"/>
+          </linearGradient>
+          <!-- 온천 코발트 -->
+          <radialGradient id="hotblue" cx="50%" cy="30%">
+            <stop offset="0%" stop-color="#2AAECE" stop-opacity=".9"/>
+            <stop offset="70%" stop-color="#1A6A88" stop-opacity=".7"/>
+            <stop offset="100%" stop-color="#0D3A50" stop-opacity=".5"/>
+          </radialGradient>
+          <!-- 혈지 붉은 풀 -->
+          <radialGradient id="hotred" cx="50%" cy="30%">
+            <stop offset="0%" stop-color="#B82222" stop-opacity=".85"/>
+            <stop offset="100%" stop-color="#5A0E0E" stop-opacity=".5"/>
+          </radialGradient>
+          <!-- HTB 물 반사 -->
+          <linearGradient id="harbor" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#081828"/>
+            <stop offset="100%" stop-color="#040C18"/>
+          </linearGradient>
+          <!-- 달 -->
+          <radialGradient id="moonhalo" cx="50%" cy="50%">
+            <stop offset="0%" stop-color="#FFF9E8" stop-opacity=".9"/>
+            <stop offset="100%" stop-color="#FFF9E8" stop-opacity="0"/>
+          </radialGradient>
+          <filter id="sfx-glow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          <filter id="sfx-blur2"><feGaussianBlur stdDeviation="2"/></filter>
+          <filter id="sfx-blur5"><feGaussianBlur stdDeviation="5"/></filter>
+          <filter id="sfx-blur8"><feGaussianBlur stdDeviation="8"/></filter>
+          <!-- 클리핑: 세 패널 분리 -->
+          <clipPath id="left-panel"><rect x="0" y="0" width="396" height="440"/></clipPath>
+          <clipPath id="mid-panel"><rect x="404" y="0" width="392" height="440"/></clipPath>
+          <clipPath id="right-panel"><rect x="804" y="0" width="396" height="440"/></clipPath>
+        </defs>
+
+        <!-- 전체 배경 -->
+        <rect width="1200" height="440" fill="url(#sk1)"/>
+
+        <!-- 달 + 헤일로 (공유) -->
+        <circle cx="600" cy="65" r="110" fill="url(#moonhalo)"/>
+        <circle cx="600" cy="65" r="34" fill="#FDF8EC" opacity=".88"/>
+        <circle cx="600" cy="65" r="28" fill="#FFFBF2" opacity=".95"/>
+
+        <!-- 별 (공유) -->
+        <g fill="#FFF9E8">
+          <circle cx="55" cy="30" r="1.3" opacity=".9"/><circle cx="140" cy="18" r="1" opacity=".7"/>
+          <circle cx="215" cy="44" r="1.5" opacity=".85"/><circle cx="330" cy="22" r="1.1" opacity=".8"/>
+          <circle cx="455" cy="35" r="1.3" opacity=".7"/><circle cx="540" cy="14" r="1" opacity=".9"/>
+          <circle cx="670" cy="28" r="1.4" opacity=".75"/><circle cx="760" cy="50" r="1.1" opacity=".8"/>
+          <circle cx="870" cy="20" r="1.5" opacity=".85"/><circle cx="955" cy="40" r="1" opacity=".7"/>
+          <circle cx="1060" cy="22" r="1.3" opacity=".9"/><circle cx="1155" cy="35" r="1.1" opacity=".75"/>
+          <circle cx="98" cy="82" r="1" opacity=".6"/><circle cx="380" cy="68" r="1.2" opacity=".65"/>
+          <circle cx="720" cy="72" r="1" opacity=".6"/><circle cx="1100" cy="78" r="1.2" opacity=".65"/>
+        </g>
+
+        <!-- ====================== LEFT PANEL: 지옥온천 ====================== -->
+        <g clip-path="url(#left-panel)">
+          <!-- 배경 언덕 실루엣 -->
+          <path d="M0,240 C40,220 90,230 150,215 C210,200 270,218 340,210 C370,206 385,208 400,210 L400,440 L0,440 Z" fill="#0C1E2E" opacity=".9"/>
+
+          <!-- 수목 (온천 뒤 언덕) -->
+          <g fill="#0A1C2A">
+            <ellipse cx="50" cy="215" rx="22" ry="28"/>
+            <ellipse cx="88" cy="208" rx="18" ry="24"/>
+            <ellipse cx="130" cy="218" rx="20" ry="26"/>
+            <ellipse cx="165" cy="212" rx="16" ry="22"/>
+            <ellipse cx="200" cy="220" rx="24" ry="28"/>
+            <ellipse cx="240" cy="215" rx="18" ry="24"/>
+            <ellipse cx="278" cy="218" rx="20" ry="26"/>
+          </g>
+
+          <!-- 우미지고쿠 (코발트블루 풀) -->
+          <ellipse cx="148" cy="348" rx="90" ry="26" fill="#0D3A50" opacity=".9"/>
+          <ellipse cx="148" cy="342" rx="78" ry="20" fill="url(#hotblue)" opacity=".85"/>
+          <ellipse cx="148" cy="338" rx="60" ry="15" fill="#2AAECE" opacity=".5"/>
+
+          <!-- 증기 기둥 (우미지고쿠) -->
+          <path d="M110,340 Q102,310 118,276 Q130,244 112,212" fill="none" stroke="#FFFFFF" stroke-width="20" stroke-opacity=".05" stroke-linecap="round" filter="url(#sfx-blur8)"/>
+          <path d="M148,338 Q140,306 156,270 Q168,236 150,200" fill="none" stroke="#FFFFFF" stroke-width="24" stroke-opacity=".04" stroke-linecap="round" filter="url(#sfx-blur8)"/>
+          <path d="M185,340 Q178,312 192,278 Q204,246 188,214" fill="none" stroke="#FFFFFF" stroke-width="18" stroke-opacity=".04" stroke-linecap="round" filter="url(#sfx-blur8)"/>
+          <!-- 밝은 증기 -->
+          <path d="M148,336 Q144,316 150,294 Q156,272 148,250" fill="none" stroke="#A8D8E8" stroke-width="6" stroke-opacity=".18" stroke-linecap="round"/>
+          <path d="M125,340 Q120,320 128,300" fill="none" stroke="#A8D8E8" stroke-width="4" stroke-opacity=".14" stroke-linecap="round"/>
+
+          <!-- 치노이케지고쿠 (혈지·붉은 풀) -->
+          <ellipse cx="310" cy="365" rx="62" ry="18" fill="#4A0E0E" opacity=".8"/>
+          <ellipse cx="310" cy="360" rx="52" ry="14" fill="url(#hotred)" opacity=".75"/>
+          <ellipse cx="310" cy="357" rx="38" ry="10" fill="#CC2828" opacity=".4"/>
+          <!-- 혈지 증기 -->
+          <path d="M295,358 Q290,336 300,316 Q308,296 296,278" fill="none" stroke="#FF6060" stroke-width="8" stroke-opacity=".08" stroke-linecap="round" filter="url(#sfx-blur5)"/>
+          <path d="M325,360 Q320,340 328,322" fill="none" stroke="#FF6060" stroke-width="6" stroke-opacity=".08" stroke-linecap="round" filter="url(#sfx-blur5)"/>
+
+          <!-- 온천 시설 -->
+          <rect x="60" y="355" width="50" height="35" rx="3" fill="#0A1A28"/>
+          <rect x="62" y="345" width="46" height="12" rx="2" fill="#0D2035"/>
+          <rect x="65" y="348" width="8" height="8" fill="#1A3A50" opacity=".8"/>
+          <rect x="78" y="348" width="8" height="8" fill="#1A3A50" opacity=".8"/>
+
+          <!-- 전경 -->
+          <path d="M0,400 C80,388 180,408 280,395 C340,388 380,392 400,394 L400,440 L0,440 Z" fill="#070F1C"/>
+
+          <!-- 패널 레이블 -->
+          <text x="20" y="30" font-family="'IBM Plex Mono',monospace" font-size="11" fill="#9EC3DE" opacity=".6" letter-spacing=".2em">BEPPU / 벳부</text>
+          <text x="20" y="46" font-family="'IBM Plex Mono',monospace" font-size="10" fill="#9EC3DE" opacity=".4" letter-spacing=".14em">JIGOKU ONSEN</text>
+        </g>
+
+        <!-- 패널 구분선 (좌-중) -->
+        <rect x="398" y="0" width="5" height="440" fill="#0A1626" opacity=".9"/>
+        <line x1="400.5" y1="0" x2="400.5" y2="440" stroke="rgba(158,195,222,.15)" stroke-width="1"/>
+
+        <!-- ====================== MID PANEL: 사파리·유후인 ====================== -->
+        <g clip-path="url(#mid-panel)">
+          <!-- 여름 하늘 (약간 더 밝게) -->
+          <rect x="404" y="0" width="392" height="440" fill="#0E1F34" opacity=".6"/>
+
+          <!-- 배경 산 실루엣 (유후인/쿠주) -->
+          <path d="M404,240 C440,200 490,218 540,195 C580,176 620,205 660,192 C690,182 720,198 760,195 C780,192 800,196 808,198 L808,440 L404,440 Z" fill="#0C1D2E" opacity=".85"/>
+
+          <!-- 나무 라인 (사파리 초원 뒤) -->
+          <g fill="#091828">
+            <ellipse cx="430" cy="238" rx="20" ry="28"/>
+            <ellipse cx="465" cy="228" rx="16" ry="24"/>
+            <ellipse cx="720" cy="232" rx="22" ry="28"/>
+            <ellipse cx="755" cy="240" rx="18" ry="24"/>
+            <ellipse cx="788" cy="235" rx="14" ry="22"/>
+          </g>
+
+          <!-- 초원 언덕 (사파리파크) -->
+          <path d="M404,300 C440,285 500,298 570,288 C620,280 670,295 730,282 C760,276 790,280 808,282 L808,440 L404,440 Z" fill="#0D2030" opacity=".8"/>
+          <!-- 초원 풀 질감 -->
+          <path d="M404,302 C440,290 490,302 540,294 C580,288 620,298 660,288" fill="none" stroke="#1A3A50" stroke-width="1" opacity=".5"/>
+
+          <!-- 기린 실루엣 (메인) -->
+          <g transform="translate(595,178)" fill="#0B1D2C">
+            <!-- 몸체 -->
+            <ellipse cx="0" cy="80" rx="20" ry="30"/>
+            <!-- 목 (기울기) -->
+            <path d="M-6,55 Q-2,-10 8,-52 Q12,-68 10,-80" fill="#0B1D2C" stroke="#0B1D2C" stroke-width="18" stroke-linecap="round"/>
+            <!-- 머리 -->
+            <ellipse cx="10" cy="-78" rx="10" ry="8"/>
+            <!-- 뿔 -->
+            <line x1="6" y1="-84" x2="4" y2="-96" stroke="#0B1D2C" stroke-width="3"/>
+            <line x1="14" y1="-84" x2="16" y2="-96" stroke="#0B1D2C" stroke-width="3"/>
+            <!-- 귀 -->
+            <ellipse cx="20" cy="-78" rx="5" ry="3" transform="rotate(20,20,-78)"/>
+            <!-- 다리 4개 -->
+            <rect x="-16" y="106" width="7" height="55" rx="3"/>
+            <rect x="-5" y="106" width="7" height="50" rx="3"/>
+            <rect x="6" y="106" width="7" height="55" rx="3"/>
+            <rect x="16" y="106" width="7" height="50" rx="3"/>
+          </g>
+
+          <!-- 작은 기린 (배경, 더 작게) -->
+          <g transform="translate(480,240) scale(.58)" fill="#091828" opacity=".7">
+            <ellipse cx="0" cy="80" rx="20" ry="30"/>
+            <path d="M-6,55 Q-2,-10 8,-52" fill="#091828" stroke="#091828" stroke-width="18" stroke-linecap="round"/>
+            <ellipse cx="8" cy="-50" rx="9" ry="7"/>
+            <rect x="-14" y="106" width="6" height="50" rx="2"/>
+            <rect x="-4" y="106" width="6" height="46" rx="2"/>
+            <rect x="5" y="106" width="6" height="50" rx="2"/>
+            <rect x="14" y="106" width="6" height="46" rx="2"/>
+          </g>
+
+          <!-- 사자 실루엣 (작게, 오른쪽) -->
+          <g transform="translate(740,310) scale(.7)" fill="#091828" opacity=".65">
+            <ellipse cx="0" cy="0" rx="22" ry="16"/>
+            <circle cx="-18" cy="-6" r="12"/>
+            <circle cx="-18" cy="-6" r="8" fill="#0D2030"/>
+            <rect x="-8" y="14" width="6" height="28" rx="3"/>
+            <rect x="2" y="14" width="6" height="28" rx="3"/>
+            <rect x="12" y="14" width="6" height="26" rx="3"/>
+          </g>
+
+          <!-- 반딧불이 (mid panel) -->
+          <g filter="url(#sfx-glow)">
+            <circle cx="500" cy="290" r="2.5" fill="#B5E84A" opacity=".9"/>
+            <circle cx="545" cy="272" r="2" fill="#CFE96A" opacity=".8"/>
+            <circle cx="580" cy="295" r="2.2" fill="#B5E84A" opacity=".85"/>
+            <circle cx="625" cy="268" r="1.8" fill="#E9D44A" opacity=".8"/>
+            <circle cx="660" cy="282" r="2.4" fill="#B5E84A" opacity=".9"/>
+            <circle cx="695" cy="260" r="2" fill="#CFE96A" opacity=".75"/>
+            <circle cx="438" cy="295" r="1.6" fill="#E9D44A" opacity=".7"/>
+            <circle cx="770" cy="280" r="2.2" fill="#B5E84A" opacity=".8"/>
+          </g>
+
+          <!-- 전경 -->
+          <path d="M404,400 C460,388 530,408 620,395 C690,385 760,400 808,392 L808,440 L404,440 Z" fill="#060E1C"/>
+
+          <!-- 패널 레이블 -->
+          <text x="420" y="30" font-family="'IBM Plex Mono',monospace" font-size="11" fill="#9EC3DE" opacity=".6" letter-spacing=".2em">YUFUIN / SAFARI</text>
+          <text x="420" y="46" font-family="'IBM Plex Mono',monospace" font-size="10" fill="#9EC3DE" opacity=".4" letter-spacing=".14em">유후인 · 벳부 사파리파크</text>
+        </g>
+
+        <!-- 패널 구분선 (중-우) -->
+        <rect x="801" y="0" width="5" height="440" fill="#0A1626" opacity=".9"/>
+        <line x1="803.5" y1="0" x2="803.5" y2="440" stroke="rgba(158,195,222,.15)" stroke-width="1"/>
+
+        <!-- ====================== RIGHT PANEL: 하우스텐보스 야경 ====================== -->
+        <g clip-path="url(#right-panel)">
+          <rect x="804" y="0" width="396" height="440" fill="#080F1E" opacity=".5"/>
+
+          <!-- 하버 물 (야경 반사) -->
+          <rect x="804" y="355" width="396" height="85" fill="url(#harbor)"/>
+
+          <!-- 야경 빛 반사 (물에) -->
+          <g opacity=".55" filter="url(#sfx-blur2)">
+            <ellipse cx="878" cy="390" rx="5" ry="28" fill="#E9A94A"/>
+            <ellipse cx="916" cy="395" rx="4" ry="22" fill="#4AC8F0"/>
+            <ellipse cx="950" cy="387" rx="5" ry="30" fill="#E94A4A"/>
+            <ellipse cx="985" cy="393" rx="4" ry="24" fill="#E9A94A"/>
+            <ellipse cx="1018" cy="388" rx="3.5" ry="26" fill="#9A4AE9"/>
+            <ellipse cx="1048" cy="396" rx="4" ry="20" fill="#4AE970"/>
+            <ellipse cx="1082" cy="390" rx="5" ry="28" fill="#E9D44A"/>
+            <ellipse cx="1115" cy="386" rx="4" ry="32" fill="#4AC8F0"/>
+            <ellipse cx="1150" cy="392" rx="3.5" ry="24" fill="#E9A94A"/>
+            <ellipse cx="1180" cy="395" rx="4" ry="18" fill="#E94A4A"/>
+          </g>
+
+          <!-- 물 파문 (수평선) -->
+          <path d="M820,365 Q900,360 1000,365 Q1100,370 1200,362" fill="none" stroke="rgba(158,195,222,.12)" stroke-width="1"/>
+          <path d="M820,372 Q920,368 1020,373 Q1120,378 1200,370" fill="none" stroke="rgba(158,195,222,.08)" stroke-width="1"/>
+
+          <!-- 건물 실루엣 군 -->
+          <g fill="#0A1624">
+            <!-- 왼쪽 -->
+            <rect x="820" y="292" width="22" height="65"/>
+            <rect x="820" y="285" width="22" height="10" fill="#0D1E32"/><!-- 지붕 -->
+            <rect x="848" y="278" width="16" height="79"/>
+            <rect x="870" y="295" width="20" height="62"/>
+            <rect x="896" y="268" width="24" height="89"/>
+            <polygon points="896,268 908,248 920,268" fill="#0D1E32"/>
+            <rect x="926" y="280" width="18" height="77"/>
+            <!-- 중앙 타워 (강조) -->
+            <rect x="950" y="252" width="28" height="105"/>
+            <polygon points="950,252 964,228 978,252" fill="#0D1E32"/>
+            <rect x="960" y="225" width="8" height="28"/><!-- 첨탑 -->
+            <!-- 오른쪽 -->
+            <rect x="985" y="275" width="20" height="82"/>
+            <rect x="1011" y="285" width="16" height="72"/>
+            <rect x="1033" y="260" width="22" height="97"/>
+            <polygon points="1033,260 1044,240 1055,260" fill="#0D1E32"/>
+            <rect x="1062" y="272" width="18" height="85"/>
+            <rect x="1086" y="280" width="20" height="77"/>
+            <rect x="1112" y="265" width="24" height="92"/>
+            <rect x="1142" y="288" width="16" height="69"/>
+            <rect x="1164" y="274" width="22" height="83"/>
+          </g>
+
+          <!-- 창문 조명들 -->
+          <g opacity=".55">
+            <rect x="825" y="298" width="4" height="3" fill="#E9D44A"/>
+            <rect x="832" y="298" width="4" height="3" fill="#E9D44A"/>
+            <rect x="825" y="308" width="4" height="3" fill="#E9D44A"/>
+            <rect x="852" y="284" width="4" height="3" fill="#4AC8F0"/>
+            <rect x="860" y="290" width="4" height="3" fill="#4AC8F0"/>
+            <rect x="901" y="275" width="4" height="3" fill="#E9A94A"/>
+            <rect x="910" y="282" width="4" height="3" fill="#E9A94A"/>
+            <rect x="901" y="290" width="4" height="3" fill="#E9A94A"/>
+            <rect x="931" y="288" width="4" height="3" fill="#9A4AE9"/>
+            <rect x="939" y="295" width="4" height="3" fill="#9A4AE9"/>
+            <rect x="958" y="260" width="5" height="4" fill="#FFFFFF"/>
+            <rect x="966" y="260" width="5" height="4" fill="#FFFFFF"/>
+            <rect x="958" y="272" width="5" height="4" fill="#4AE970"/>
+            <rect x="966" y="272" width="5" height="4" fill="#4AE970"/>
+            <rect x="991" y="280" width="4" height="3" fill="#E94A4A"/>
+            <rect x="999" y="288" width="4" height="3" fill="#E94A4A"/>
+            <rect x="1038" y="268" width="4" height="3" fill="#E9A94A"/>
+            <rect x="1046" y="275" width="4" height="3" fill="#E9A94A"/>
+            <rect x="1068" y="278" width="4" height="3" fill="#4AC8F0"/>
+            <rect x="1094" y="285" width="4" height="3" fill="#E9D44A"/>
+            <rect x="1120" y="272" width="4" height="3" fill="#9A4AE9"/>
+            <rect x="1170" y="280" width="4" height="3" fill="#E9A94A"/>
+          </g>
+
+          <!-- 포인트 조명 (글로우) -->
+          <g filter="url(#sfx-glow)">
+            <circle cx="878" cy="280" r="3.5" fill="#E9A94A" opacity=".95"/>
+            <circle cx="916" cy="260" r="3" fill="#4AC8F0" opacity=".9"/>
+            <circle cx="950" cy="245" r="4" fill="#E9A94A" opacity=".95"/>
+            <circle cx="985" cy="268" r="3" fill="#E94A4A" opacity=".9"/>
+            <circle cx="1019" cy="278" r="3.5" fill="#9A4AE9" opacity=".85"/>
+            <circle cx="1044" cy="252" r="4" fill="#E9A94A" opacity=".9"/>
+            <circle cx="1089" cy="265" r="3" fill="#4AE970" opacity=".85"/>
+            <circle cx="1120" cy="255" r="3.5" fill="#E9D44A" opacity=".9"/>
+            <circle cx="1152" cy="272" r="3" fill="#4AC8F0" opacity=".85"/>
+          </g>
+
+          <!-- 풍차 실루엣 1 (메인) -->
+          <g transform="translate(1155,255)" fill="none">
+            <rect x="-5" y="0" width="10" height="100" fill="#0A1624"/>
+            <g stroke="#1A3560" stroke-width="2.5" stroke-linecap="round">
+              <line x1="0" y1="0" x2="0" y2="-72"/>
+              <line x1="0" y1="0" x2="62" y2="22"/>
+              <line x1="0" y1="0" x2="38" y2="60"/>
+              <line x1="0" y1="0" x2="-62" y2="22"/>
+              <line x1="0" y1="0" x2="-38" y2="60"/>
+            </g>
+            <circle cx="0" cy="0" r="7" fill="#1A3A60" stroke="#3060A0" stroke-width="2"/>
+          </g>
+
+          <!-- 풍차 2 (더 작게, 배경) -->
+          <g transform="translate(1118,270) scale(.65)" fill="none">
+            <rect x="-4" y="0" width="8" height="90" fill="#091520"/>
+            <g stroke="#152848" stroke-width="2" stroke-linecap="round">
+              <line x1="0" y1="0" x2="0" y2="-65"/>
+              <line x1="0" y1="0" x2="55" y2="20"/>
+              <line x1="0" y1="0" x2="34" y2="54"/>
+              <line x1="0" y1="0" x2="-55" y2="20"/>
+              <line x1="0" y1="0" x2="-34" y2="54"/>
+            </g>
+            <circle cx="0" cy="0" r="6" fill="#152848" stroke="#254878" stroke-width="1.5"/>
+          </g>
+
+          <!-- 전경 -->
+          <path d="M804,405 C860,393 940,412 1040,400 C1120,390 1180,404 1200,398 L1200,440 L804,440 Z" fill="#050C18"/>
+
+          <!-- 패널 레이블 -->
+          <text x="820" y="30" font-family="'IBM Plex Mono',monospace" font-size="11" fill="#9EC3DE" opacity=".6" letter-spacing=".2em">HUIS TEN BOSCH</text>
+          <text x="820" y="46" font-family="'IBM Plex Mono',monospace" font-size="10" fill="#9EC3DE" opacity=".4" letter-spacing=".14em">하우스텐보스 · 야경</text>
+        </g>
+
+        <!-- 전체 전경 (최상단) -->
+        <path d="M0,430 C200,420 400,438 600,426 C800,414 1000,432 1200,422 L1200,440 L0,440 Z" fill="#040A14"/>
+      </svg>
+    </div>
+    <p class="scene-cap">왼쪽: 벳부 지옥온천 — 코발트블루 우미지고쿠와 혈지 치노이케지고쿠. 가운데: 유후인·사파리파크의 여름 밤, 기린 실루엣과 반딧불이. 오른쪽: 하우스텐보스 항구 야경, 풍차와 빛의 반사. 개념 일러스트이며 실제와 다를 수 있습니다.</p>
+
+    <div class="tips">
+      <div class="tip">
+        <span class="k">HIGHWAY</span>
+        <h4>KEP 고속도로 패스</h4>
+        <p>North Kyushu 5일권 4,500엔. 후쿠오카→벳부→히타→하우스텐보스→하카타 전 구간 커버. 정가 대비 약 5,000엔 절약. 공항 렌터카 카운터 수령 or 사전 온라인 구매 권장.</p>
+      </div>
+      <div class="tip">
+        <span class="k">BOOKING</span>
+        <h4>사전 예약·마감 체크</h4>
+        <p>사포로 맥주 공장 — 투어 15분 전(10:55) 수속 필수. 노가미혼칸 체크인 21:00 마감. 스시로 앱 줄서기. 렌터카 반납 지연 시 TEL 092-431-8694.</p>
+      </div>
+      <div class="tip">
+        <span class="k">SUMMER</span>
+        <h4>6월 규슈 준비물</h4>
+        <p>자외선 차단제, 휴대선풍기, 얇은 여벌 옷. 온천은 수건 대여 or 별도 구매. 사파리는 냄새 날 수 있어 갈아입을 옷 챙기기. 우비 or 접이식 우산 필수 (장마 시즌).</p>
+      </div>
+      <div class="tip">
+        <span class="k">KIDS</span>
+        <h4>아이들 하이라이트</h4>
+        <p>사파리파크 먹이 주기(창문 옆 기린), HTB 야경 어트랙션, 24m 뉴건담 인증샷, 포켓몬센터, 닌텐도 후쿠오카, 캐날시티 가챠폰, 다코메다 숯불 소시지빵.</p>
+      </div>
+      <div class="tip">
+        <span class="k">FOOD</span>
+        <h4>놓치면 아쉬운 먹거리</h4>
+        <p>다코메다 숯불 소시지빵(08:00 오픈), 미뇽 크루아상(하카타역 1F), 스시로 텐진점, 라멘 스타디움, 벳부 지옥찜 요리, 사세보 버거, 유후인 자이언트 소프트크림.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="budget">
+  <div class="wrap">
+    <div class="band-head">
+      <h2>여행 경비 정산</h2>
+      <p>사전 결제(항공·숙박·입장권)와 현지 결제를 합친 실제 지출 기록. 현금 환율 9.49원/엔 적용.</p>
+    </div>
+
+    <div class="budget-hero">
+      <div class="total">
+        <span>TOTAL — 총 여행경비</span>
+        <strong>₩3,635,654</strong>
+        <p>사전 결제 + 현지 결제 · 4인 가족 4박 5일</p>
+      </div>
+      <div>
+        <span>PREPAID — 사전 결제 (한국)</span>
+        <strong>₩1,497,113</strong>
+        <p>항공 623,800 · 숙박 3곳 720,961 · HTB 패스 152,352</p>
+      </div>
+      <div>
+        <span>LOCAL — 현지 결제 (일본)</span>
+        <strong>¥225,045</strong>
+        <p>≈ ₩2,138,541 · 렌터카·식비·쇼핑·교통 포함</p>
+      </div>
+    </div>
+
+    <div class="budget-cols">
+      <div class="budget-col">
+        <h3>일자별 현지 지출</h3>
+        <div class="bars">
+          <div class="bar-row"><span class="lbl">6/19 (금)</span><div class="bar-track"><div class="bar-fill" style="width:35%"></div></div><span class="val">¥29,610 · 28.1만</span></div>
+          <div class="bar-row"><span class="lbl">6/20 (토)</span><div class="bar-track"><div class="bar-fill" style="width:62%"></div></div><span class="val">¥52,619 · 50.0만</span></div>
+          <div class="bar-row"><span class="lbl">6/21 (일)</span><div class="bar-track"><div class="bar-fill" style="width:42%"></div></div><span class="val">¥35,565 · 33.8만</span></div>
+          <div class="bar-row"><span class="lbl">6/22 (월)</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="val">¥84,243 · 80.1만</span></div>
+          <div class="bar-row"><span class="lbl">6/23 (화)</span><div class="bar-track"><div class="bar-fill" style="width:27%"></div></div><span class="val">¥23,008 · 21.9만</span></div>
+        </div>
+        <p class="scene-cap" style="margin-top:16px">최고 지출일은 쇼핑데이였던 6/22 — GU·유니클로 옷, 돈키호테 기념품, ETC 통행료(¥12,950)가 겹친 날.</p>
+      </div>
+
+      <div class="budget-col">
+        <h3>결제수단별 요약</h3>
+        <div class="pay-row"><span>본인카드</span><span class="yen">¥154,547</span><span class="won">₩1,469,317</span></div>
+        <div class="pay-row"><span>남편카드</span><span class="yen">¥54,410</span><span class="won">₩516,517</span></div>
+        <div class="pay-row"><span>현금</span><span class="yen">¥15,428</span><span class="won">₩146,442</span></div>
+        <div class="pay-row"><span>ATM 수수료</span><span class="yen">¥660</span><span class="won">₩6,265</span></div>
+        <div class="pay-row sum"><span>현지 결제 합계</span><span class="yen">¥225,045</span><span class="won">₩2,138,541</span></div>
+        <h3 style="margin-top:32px">사전 결제 내역</h3>
+        <div class="pay-row"><span>진에어 왕복 4인</span><span class="yen"></span><span class="won">₩623,800</span></div>
+        <div class="pay-row"><span>노가미혼칸 료칸 · 2박</span><span class="yen"></span><span class="won">₩321,389</span></div>
+        <div class="pay-row"><span>호텔 니코 HTB · 1박</span><span class="yen"></span><span class="won">₩243,159</span></div>
+        <div class="pay-row"><span>컴포트 인 텐진 · 1박</span><span class="yen"></span><span class="won">₩156,413</span></div>
+        <div class="pay-row"><span>HTB 애프터3 패스 4인</span><span class="yen"></span><span class="won">₩152,352</span></div>
+        <div class="pay-row sum"><span>사전 결제 소계</span><span class="yen"></span><span class="won">₩1,497,113</span></div>
+      </div>
+    </div>
+
+    <p class="scene-cap" style="margin-top:24px">※ 렌터카는 완전자차 + 상대 100% 과실 사고로 재대여비·추가비용 없음 · 렌트비 ¥29,610은 현지 결제에 포함 (6/19).</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p class="mark serif">온천 김이 걷히면, 아이들 웃음소리가 들립니다</p>
+    <p>2026. 6. 19(금) – 6. 23(화) · 진에어 LJ271 / LJ204 · 오릭스 렌터카 · 4박 5일 · 성인 2 · 초등학생 2 (8세·10세)</p>
+  </div>
+</footer>
+
+<script>
+/* 동선 하이라이트 */
+(function(){
+  const routes={
+    1:['r1','r2'],
+    2:['r3'],
+    3:['r4'],
+    4:['r5'],
+    5:['r6']
+  };
+  const buttons=[...document.querySelectorAll('#legend button')];
+  const days=[...document.querySelectorAll('.day')];
+
+  function clear(){
+    document.querySelectorAll('.route.on').forEach(e=>e.classList.remove('on'));
+    document.querySelectorAll('.node.on').forEach(e=>e.classList.remove('on'));
+    days.forEach(d=>d.classList.remove('on'));
+    buttons.forEach(b=>b.setAttribute('aria-pressed','false'));
+  }
+
+  function focusDay(d){
+    clear();
+    const btn=buttons.find(b=>b.dataset.day===String(d));
+    if(btn) btn.setAttribute('aria-pressed','true');
+    if(d===0){
+      document.querySelectorAll('.route').forEach(e=>e.classList.add('on'));
+      return;
+    }
+    (routes[d]||[]).forEach(id=>document.getElementById(id)?.classList.add('on'));
+    document.querySelector('.node[data-day="'+d+'"]')?.classList.add('on');
+    document.querySelector('.day[data-day="'+d+'"]')?.classList.add('on');
+  }
+
+  buttons.forEach(b=>b.addEventListener('click',()=>focusDay(Number(b.dataset.day))));
+  days.forEach(a=>{
+    a.addEventListener('mouseenter',()=>focusDay(Number(a.dataset.day)));
+    a.addEventListener('click',()=>{
+      focusDay(Number(a.dataset.day));
+      document.getElementById('map').scrollIntoView({block:'center'});
+    });
+  });
+  focusDay(0);
+})();
+</script>
+</body>
+</html>
+
+</body></html>

@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>여행의 기록 — 우리 가족 여행 아카이브</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+KR:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --midnight:#F2F6F9; --deep:#FFFFFF; --ice:#3E6B8C; --frost:#2D4254;
+  --snow:#122536; --lamp:#C97E1E; --line:rgba(62,107,140,.25); --maxw:1080px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--midnight);color:var(--frost);font-family:"IBM Plex Sans KR",system-ui,sans-serif;font-weight:300;line-height:1.7;overflow-x:hidden}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+.serif{font-family:"Gowun Batang",serif}
+.mono{font-family:"IBM Plex Mono",monospace}
+
+/* hero */
+.hero{padding:88px 0 48px}
+.eyebrow{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--ice);opacity:.8;margin-bottom:24px}
+.hero h1{font-family:"Gowun Batang",serif;font-weight:700;font-size:clamp(38px,6.5vw,76px);line-height:1.1;color:var(--snow)}
+.hero h1 em{font-style:normal;display:block;color:var(--ice)}
+.hero .sub{margin-top:20px;max-width:52ch;opacity:.75;font-size:15.5px}
+.stats{display:flex;gap:28px;margin-top:32px;flex-wrap:wrap}
+.stat b{display:block;font-family:"IBM Plex Mono",monospace;font-size:26px;font-weight:600;color:var(--lamp)}
+.stat span{font-size:12px;color:var(--ice);letter-spacing:.1em}
+
+/* layout: left sidebar + grid */
+.layout{display:grid;grid-template-columns:170px 1fr;gap:36px;align-items:start;border-top:1px solid var(--line);padding-top:32px;margin-top:28px}
+
+/* filter sidebar */
+.filters{display:flex;flex-direction:column;gap:6px;position:sticky;top:24px}
+.filters .label{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.2em;color:var(--ice);margin:0 0 6px 2px}
+.filters .label:not(:first-child){margin-top:22px}
+.filters button{font:inherit;font-size:13.5px;cursor:pointer;color:var(--frost);background:transparent;border:1px solid transparent;border-left:2px solid var(--line);border-radius:0 8px 8px 0;padding:7px 14px;text-align:left;transition:.25s}
+.filters button:hover{color:var(--lamp)}
+.filters button[aria-pressed="true"]{border-left-color:var(--lamp);color:var(--lamp);background:rgba(201,126,30,.07);font-weight:400}
+
+/* grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px;padding-bottom:80px}
+.card{border:1px solid var(--line);border-radius:18px;background:var(--deep);overflow:hidden;text-decoration:none;color:inherit;display:block;transition:transform .25s, box-shadow .25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 12px 30px rgba(18,37,54,.12)}
+.thumb{height:150px;position:relative;display:flex;align-items:flex-end;padding:16px}
+.thumb .big{font-size:44px;line-height:1}
+.badge{position:absolute;top:14px;right:14px;font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.16em;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.85);color:var(--frost)}
+.badge.abroad{color:#8A4B9C}
+.badge.domestic{color:#2E6B4F}
+.card .body{padding:18px 20px 22px}
+.card .year{font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--lamp);letter-spacing:.2em}
+.card h3{font-family:"Gowun Batang",serif;font-size:21px;color:var(--snow);font-weight:700;margin:4px 0 6px}
+.card .date{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--ice)}
+.card p.desc{font-size:13px;opacity:.7;margin-top:8px}
+.card .state{display:inline-block;margin-top:12px;font-size:11px;letter-spacing:.12em;border:1px solid var(--line);border-radius:4px;padding:2px 8px;color:var(--ice)}
+.card .state.done{color:#2E6B4F;border-color:rgba(46,107,79,.4)}
+.card .state.plan{color:var(--lamp);border-color:rgba(201,126,30,.4)}
+.empty{grid-column:1/-1;text-align:center;padding:60px 0;color:var(--ice);opacity:.6;display:none}
+
+footer{padding:48px 0 72px;border-top:1px solid var(--line);text-align:center}
+footer p{font-size:12.5px;color:var(--ice);opacity:.6}
+footer .mark{font-family:"Gowun Batang",serif;font-size:20px;color:var(--snow);margin-bottom:8px}
+
+@media (max-width:720px){
+  .layout{grid-template-columns:1fr;gap:20px}
+  .filters{position:static;flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px}
+  .filters .label{margin:0 4px 0 0}
+  .filters .label:not(:first-child){margin-top:0;margin-left:12px}
+  .filters button{border:1px solid var(--line);border-radius:999px;padding:6px 14px}
+  .filters button[aria-pressed="true"]{border-color:var(--lamp);background:transparent}
+}
+@media (max-width:640px){.hero{padding:60px 0 36px}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Family Travel Archive</p>
+    <h1 class="serif">여행의 기록<em>네 식구, 그리고 가끔은 삼대</em></h1>
+    <p class="sub">다녀온 여행은 정산까지, 떠날 여행은 예약번호까지. 한 여행에 한 장씩 만든 포스터를 연도별·국내/해외로 모아둔 아카이브입니다.</p>
+    <div class="stats">
+      <div class="stat"><b id="st-total">0</b><span>TRIPS</span></div>
+      <div class="stat"><b id="st-done">0</b><span>다녀옴</span></div>
+      <div class="stat"><b id="st-plan">0</b><span>예정</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+ <div class="layout">
+  <aside class="filters" id="filters">
+    <span class="label">YEAR</span>
+    <button data-year="all" aria-pressed="true">전체</button>
+    <button data-year="2026">2026</button>
+    <button data-year="2027">2027</button>
+    <span class="label">REGION</span>
+    <button data-region="all" aria-pressed="true">전체</button>
+    <button data-region="domestic">국내</button>
+    <button data-region="abroad">해외</button>
+  </aside>
+
+  <div class="grid" id="grid">
+
+    <!-- 새 여행은 카드 하나를 복사해서 추가 -->
+    <a class="card" data-year="2027" data-region="abroad" href="./hokkaido.html" target="_blank" rel="noopener">
+      <div class="thumb" style="background:linear-gradient(135deg,#DFEAF4,#BCD3E6)">
+        <span class="big">❄️</span><span class="badge abroad">OVERSEAS</span>
+      </div>
+      <div class="body">
+        <p class="year">2027</p>
+        <h3 class="serif">삿포로 · 홋카이도</h3>
+        <p class="date">2027. 2. 17 – 2. 23</p>
+        <p class="desc">6박 7일 · 가족 4인 · 비에이 설원과 키로로 파우더 스노우</p>
+        <span class="state plan">예정 · 준비 중</span>
+      </div>
+    </a>
+
+    <a class="card" data-year="2026" data-region="domestic" href="./jeju.html" target="_blank" rel="noopener">
+      <div class="thumb" style="background:linear-gradient(135deg,#FBEBD4,#F3D4A8)">
+        <span class="big">🍊</span><span class="badge domestic">KOREA</span>
+      </div>
+      <div class="body">
+        <p class="year">2026</p>
+        <h3 class="serif">제주 · 신화월드</h3>
+        <p class="date">2026. 11. 27 – 11. 30</p>
+        <p class="desc">3박 4일 · 3대 가족 8인 · 감귤과 유람선, 동백이 피기 시작하는 섬</p>
+        <span class="state plan">예정 · 준비 중</span>
+      </div>
+    </a>
+
+    <a class="card" data-year="2026" data-region="abroad" href="./kyushu.html" target="_blank" rel="noopener">
+      <div class="thumb" style="background:linear-gradient(135deg,#DCEBE0,#B9D4C2)">
+        <span class="big">⛩️</span><span class="badge abroad">OVERSEAS</span>
+      </div>
+      <div class="body">
+        <p class="year">2026</p>
+        <h3 class="serif">규슈 · 후쿠오카</h3>
+        <p class="date">2026. 6. 19 – 6. 23</p>
+        <p class="desc">4박 5일 · 가족 4인 · 유후인과 벳푸, 그리고 경비 정산까지</p>
+        <span class="state done">다녀옴 · 정산 완료</span>
+      </div>
+    </a>
+
+  </div>
+ </div>
+  <p class="empty" id="empty">이 조건에 맞는 여행이 아직 없어요.</p>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="mark serif">다음 여행은 어디로?</p>
+    <p>Family Travel Archive</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var cards = [].slice.call(document.querySelectorAll('.grid .card'));
+  var yearBtns   = [].slice.call(document.querySelectorAll('#filters button[data-year]'));
+  var regionBtns = [].slice.call(document.querySelectorAll('#filters button[data-region]'));
+  var emptyMsg = document.getElementById('empty');
+  var fYear = 'all', fRegion = 'all';
+
+  function apply(){
+    var shown = 0;
+    cards.forEach(function(c){
+      var ok = (fYear === 'all' || c.getAttribute('data-year') === fYear) &&
+               (fRegion === 'all' || c.getAttribute('data-region') === fRegion);
+      c.style.display = ok ? '' : 'none';
+      if (ok) shown++;
+    });
+    emptyMsg.style.display = shown ? 'none' : 'block';
+  }
+
+  yearBtns.forEach(function(b){
+    b.addEventListener('click', function(){
+      fYear = b.getAttribute('data-year');
+      yearBtns.forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      apply();
+    });
+  });
+  regionBtns.forEach(function(b){
+    b.addEventListener('click', function(){
+      fRegion = b.getAttribute('data-region');
+      regionBtns.forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      apply();
+    });
+  });
+
+  /* 통계는 카드에서 직접 센다 */
+  document.getElementById('st-total').textContent = cards.length;
+  document.getElementById('st-done').textContent  = cards.filter(function(c){ return c.querySelector('.state.done'); }).length;
+  document.getElementById('st-plan').textContent  = cards.filter(function(c){ return c.querySelector('.state.plan'); }).length;
+})();
+</script>
+</body>
+</html>
