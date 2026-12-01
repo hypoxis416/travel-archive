@@ -55,6 +55,7 @@ body{background:var(--midnight);color:var(--frost);font-family:"IBM Plex Sans KR
 .card p.desc{font-size:13px;opacity:.7;margin-top:8px}
 .card .state{display:inline-block;margin-top:12px;font-size:11px;letter-spacing:.12em;border:1px solid var(--line);border-radius:4px;padding:2px 8px;color:var(--ice)}
 .card .state.done{color:#2E6B4F;border-color:rgba(46,107,79,.4)}
+.card .state.now{color:#B23A48;border-color:rgba(178,58,72,.4)}
 .card .state.plan{color:var(--lamp);border-color:rgba(201,126,30,.4)}
 .empty{grid-column:1/-1;text-align:center;padding:60px 0;color:var(--ice);opacity:.6;display:none}
 
@@ -103,8 +104,8 @@ footer .mark{font-family:"Gowun Batang",serif;font-size:20px;color:var(--snow);m
 
   <div class="grid" id="grid">
 
-    <!-- 새 여행은 카드 하나를 복사해서 추가 -->
-    <a class="card" data-year="2027" data-region="abroad" href="./hokkaido.html" target="_blank" rel="noopener">
+    <!-- 새 여행은 카드 하나를 복사해서 추가. data-start / data-end(YYYY-MM-DD)만 맞으면 예정 → 여행 중 → 다녀옴 상태가 날짜에 따라 자동으로 바뀝니다. -->
+    <a class="card" data-year="2027" data-region="abroad" data-start="2027-02-17" data-end="2027-02-23" data-plan-note="준비 중" data-done-note="" href="./hokkaido.html" target="_blank" rel="noopener">
       <div class="thumb" style="background:linear-gradient(135deg,#DFEAF4,#BCD3E6)">
         <span class="big">❄️</span><span class="badge abroad">OVERSEAS</span>
       </div>
@@ -117,7 +118,7 @@ footer .mark{font-family:"Gowun Batang",serif;font-size:20px;color:var(--snow);m
       </div>
     </a>
 
-    <a class="card" data-year="2026" data-region="domestic" href="./jeju.html" target="_blank" rel="noopener">
+    <a class="card" data-year="2026" data-region="domestic" data-start="2026-11-27" data-end="2026-11-30" data-plan-note="준비 중" data-done-note="경비 기록 완료" href="./jeju.html" target="_blank" rel="noopener">
       <div class="thumb" style="background:linear-gradient(135deg,#FBEBD4,#F3D4A8)">
         <span class="big">🍊</span><span class="badge domestic">KOREA</span>
       </div>
@@ -126,11 +127,11 @@ footer .mark{font-family:"Gowun Batang",serif;font-size:20px;color:var(--snow);m
         <h3 class="serif">제주 · 신화월드</h3>
         <p class="date">2026. 11. 27 – 11. 30</p>
         <p class="desc">3박 4일 · 3대 가족 8인 · 감귤과 유람선, 동백이 피기 시작하는 섬</p>
-        <span class="state plan">예정 · 준비 중</span>
+        <span class="state done">다녀옴 · 경비 기록 완료</span>
       </div>
     </a>
 
-    <a class="card" data-year="2026" data-region="abroad" href="./kyushu.html" target="_blank" rel="noopener">
+    <a class="card" data-year="2026" data-region="abroad" data-start="2026-06-19" data-end="2026-06-23" data-plan-note="준비 중" data-done-note="정산 완료" href="./kyushu.html" target="_blank" rel="noopener">
       <div class="thumb" style="background:linear-gradient(135deg,#DCEBE0,#B9D4C2)">
         <span class="big">⛩️</span><span class="badge abroad">OVERSEAS</span>
       </div>
@@ -189,10 +190,27 @@ footer .mark{font-family:"Gowun Batang",serif;font-size:20px;color:var(--snow);m
     });
   });
 
+  /* 상태는 오늘 날짜 기준으로 자동 갱신 (data-start / data-end) */
+  (function(){
+    var d = new Date(), pad = function(n){ return (n < 10 ? '0' : '') + n; };
+    var today = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+    cards.forEach(function(c){
+      var s = c.getAttribute('data-start'), e = c.getAttribute('data-end');
+      var el = c.querySelector('.state');
+      if (!s || !e || !el) return;
+      var cls, label;
+      if (today < s)       { cls = 'plan'; label = '예정'  + (c.getAttribute('data-plan-note') ? ' · ' + c.getAttribute('data-plan-note') : ''); }
+      else if (today <= e) { cls = 'now';  label = '여행 중'; }
+      else                 { cls = 'done'; label = '다녀옴' + (c.getAttribute('data-done-note') ? ' · ' + c.getAttribute('data-done-note') : ''); }
+      el.className = 'state ' + cls;
+      el.textContent = label;
+    });
+  })();
+
   /* 통계는 카드에서 직접 센다 */
   document.getElementById('st-total').textContent = cards.length;
   document.getElementById('st-done').textContent  = cards.filter(function(c){ return c.querySelector('.state.done'); }).length;
-  document.getElementById('st-plan').textContent  = cards.filter(function(c){ return c.querySelector('.state.plan'); }).length;
+  document.getElementById('st-plan').textContent  = cards.filter(function(c){ return c.querySelector('.state.plan') || c.querySelector('.state.now'); }).length;
 })();
 </script>
 </body>
